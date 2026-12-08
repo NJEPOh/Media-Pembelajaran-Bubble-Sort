@@ -1,0 +1,481 @@
+/* =========================================================
+   simulator.css — Step-Based Bubble Sort Visualizer Stage,
+   Smooth Transform Bars, Color Legend, Controls, Telemetry
+   ========================================================= */
+
+.sim-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Consistent Semantic Color Legend */
+.sim-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.swatch-normal  { background: var(--sim-normal); }
+.swatch-compare { background: var(--sim-compare); }
+.swatch-swap    { background: var(--sim-swap); }
+.swatch-sorted  { background: var(--sim-sorted); }
+
+/* Simulator Main Stage Card */
+.sim-stage-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sim-stage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sim-mode-toggle {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.sim-mode-btn {
+  padding: 7px 14px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.sim-mode-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
+.sim-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.sim-status-badge.status-compare {
+  background: var(--sim-compare-bg);
+  color: var(--sim-compare-text);
+}
+
+.sim-status-badge.status-swap {
+  background: var(--sim-swap-soft);
+  color: #991b1b;
+}
+
+.sim-status-badge.status-sorted,
+.sim-status-badge.status-done {
+  background: var(--sim-sorted-soft);
+  color: #065f46;
+}
+
+/* Bars Visualization Canvas */
+.sim-bars-canvas {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 28px 18px 46px;
+}
+
+/* Subtle horizontal grid lines */
+.sim-bars-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 24px 16px 46px;
+  background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 100% 44px;
+  pointer-events: none;
+}
+
+.sim-bars-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each bar is positioned horizontally by slot percentage using left/transform */
+.sim-bar-item {
+  position: absolute;
+  bottom: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 5px;
+  transition: left 0.42s var(--ease-bounce), width 0.25s ease;
+  will-change: left;
+}
+
+.sim-bar-pointer {
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: color 0.18s;
+}
+
+.sim-bar-item.state-compare .sim-bar-pointer {
+  color: #b45309;
+}
+
+.sim-bar-item.state-swap .sim-bar-pointer {
+  color: #dc2626;
+}
+
+.sim-bar-item.state-sorted .sim-bar-pointer {
+  color: #059669;
+}
+
+.sim-bar-column {
+  width: 100%;
+  max-width: 78px;
+  min-height: 36px;
+  border-radius: 12px 12px 6px 6px;
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+  transition: background 0.22s ease, transform 0.28s var(--ease-bounce), box-shadow 0.22s ease, height 0.3s ease;
+  position: relative;
+}
+
+.sim-bar-value {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+/* Semantic Bar States */
+.sim-bar-item.state-compare .sim-bar-column {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #451a03;
+  transform: translateY(-7px);
+  box-shadow: 0 10px 20px rgba(245, 158, 11, 0.35);
+}
+
+.sim-bar-item.state-compare .sim-bar-value {
+  text-shadow: none;
+}
+
+.sim-bar-item.state-swap .sim-bar-column {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+  color: #ffffff;
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 12px 24px rgba(239, 68, 68, 0.38);
+}
+
+.sim-bar-item.state-sorted .sim-bar-column {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
+}
+
+.sim-bar-index {
+  position: absolute;
+  bottom: -32px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Zone Indicator Below Stage */
+.sim-zone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  font-size: 0.86rem;
+}
+
+.zone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+/* Dynamic Explanation Panel */
+.sim-explanation-panel {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #bfdbfe;
+  background: #eff6ff;
+  transition: background-color 0.22s, border-color 0.22s;
+}
+
+.sim-explanation-panel.type-compare {
+  background: #fffbeb;
+  border-color: #fbbf24;
+}
+
+.sim-explanation-panel.type-swap {
+  background: #fef2f2;
+  border-color: #f87171;
+}
+
+.sim-explanation-panel.type-pass_complete,
+.sim-explanation-panel.type-done,
+.sim-explanation-panel.type-early_stop {
+  background: #ecfdf5;
+  border-color: #34d399;
+}
+
+.sim-exp-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.sim-exp-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Control Deck */
+.sim-controls-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sim-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-sub-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  align-items: end;
+}
+
+.control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.speed-slider {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.custom-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.custom-input-error {
+  font-size: 0.84rem;
+  color: #dc2626;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.preset-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+/* Telemetry Info Grid */
+.sim-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.telemetry-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.telemetry-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.telemetry-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+/* History Log Panel */
+.sim-log-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+}
+
+.sim-log-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sim-log-entry {
+  font-size: 0.88rem;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.sim-log-entry.log-swap {
+  border-left-color: var(--sim-swap);
+  background: #fef2f2;
+}
+
+.sim-log-entry.log-compare {
+  border-left-color: var(--sim-compare);
+  background: #fffbeb;
+}
+
+.sim-log-entry.log-pass {
+  border-left-color: var(--sim-sorted);
+  background: #ecfdf5;
+  font-weight: 700;
+  color: #065f46;
+}
+
+/* Responsive Simulator */
+@media (max-width: 820px) {
+  .sim-sub-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .sim-bars-canvas {
+    height: 240px;
+    padding: 24px 8px 42px;
+  }
+
+  .sim-bar-value {
+    font-size: 0.88rem;
+  }
+
+  .sim-telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-input-row {
+    flex-direction: column;
+  }
+}

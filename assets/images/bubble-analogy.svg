@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <defs>
+    <linearGradient id="glassWater" x1="180" y1="45" x2="180" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="bubbleLg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="bubbleMd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <!-- Water glass outline -->
+  <path d="M55 30 L75 196 C76 203 82 208 89 208 L271 208 C278 208 284 203 285 196 L305 30" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" fill="#F8FAFC"/>
+  <!-- Water body -->
+  <path d="M62 66 Q120 56 180 66 T298 66 L284 194 C283 200 278 204 271 204 L89 204 C82 204 77 200 76 194 Z" fill="url(#glassWater)"/>
+  <!-- Rising dashed path -->
+  <path d="M125 168 C155 148 205 130 232 82" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <polygon points="236,75 224,81 234,88" fill="#059669"/>
+  <!-- Small bubbles (values 2, 3, 5) -->
+  <circle cx="115" cy="170" r="18" fill="url(#bubbleMd)"/>
+  <text x="115" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-weight="700" font-size="16">2</text>
+  <circle cx="168" cy="150" r="20" fill="url(#bubbleMd)"/>
+  <text x="168" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-weight="700" font-size="16">3</text>
+  <circle cx="215" cy="138" r="22" fill="#F59E0B"/>
+  <text x="215" y="144" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-weight="700" font-size="17">5</text>
+  <!-- Largest bubble rising to top (value 7) -->
+  <circle cx="242" cy="70" r="26" fill="url(#bubbleLg)"/>
+  <circle cx="233" cy="60" r="6" fill="#FFFFFF" fill-opacity="0.35"/>
+  <text x="242" y="77" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-weight="800" font-size="20">7</text>
+  <!-- Decorative tiny air bubbles -->
+  <circle cx="138" cy="118" r="4" fill="#FFFFFF" fill-opacity="0.7"/>
+  <circle cx="194" cy="96" r="5" fill="#FFFFFF" fill-opacity="0.65"/>
+  <circle cx="268" cy="115" r="3.5" fill="#FFFFFF" fill-opacity="0.7"/>
+  <text x="180" y="22" text-anchor="middle" fill="#1E293B" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13">Nilai terbesar (7) mengapung ke posisi paling akhir</text>
+</svg>
